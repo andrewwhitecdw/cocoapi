@@ -89,6 +89,7 @@ classdef MaskApi
     end
     
     function o = iou( dt, gt, varargin )
+      if ~isempty(varargin), varargin{1} = uint8(varargin{1}); end
       o = maskApiMex( 'iou', dt', gt', varargin{:} );
     end
     

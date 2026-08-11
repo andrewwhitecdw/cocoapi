@@ -67,7 +67,8 @@ elseif checkExtra<0
   end
 else
   for i=1:length(prmField)
-    dfsVal(strcmp(prmField{i},dfsField)) = prmVal(i);
+    j = find(strcmp(prmField{i},dfsField));
+    if ~isempty(j), dfsVal(j) = prmVal(i); end
   end
 end
 
